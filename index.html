@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina AI - Premium Assistant</title>
+    <!-- Modern Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Image Expansion Modal -->
+    <div id="imageModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="closeModalBtn" class="modal-close-btn" title="Close"><i data-lucide="x"></i></button>
+            <img id="expandedImg" src="" alt="Expanded Image">
+            <button id="downloadModalBtn" class="modal-download-btn"><i data-lucide="download"></i> Download Full Resolution</button>
+        </div>
+    </div>
+
+    <div class="app-wrapper">
+        
+        <!-- Mobile Header (Visible only on mobile) -->
+        <div class="mobile-header">
+            <button id="hamburgerBtn" class="icon-btn"><i data-lucide="menu"></i></button>
+            <h2 class="mobile-title">Lumina AI</h2>
+            <button id="mobileNewChatBtn" class="icon-btn"><i data-lucide="plus"></i></button>
+        </div>
+
+        <!-- Sidebar Array -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="logo-box">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <h2>Lumina AI</h2>
+                </div>
+                <button id="closeSidebarBtn" class="icon-btn mobile-only"><i data-lucide="x"></i></button>
+            </div>
+            
+            <button id="newChatBtn" class="new-chat-btn">
+                <i data-lucide="plus"></i> 
+                <span>New Chat</span>
+            </button>
+            
+            <div class="sidebar-nav">
+                <p class="nav-title">Today</p>
+                <div id="sidebarChatList" class="chat-list">
+                    <!-- Sidebar Items injected dynamically -->
+                </div>
+            </div>
+
+            <div class="sidebar-spacer"></div>
+            
+            <div class="sidebar-footer">
+                <button id="themeToggleBtn" class="theme-toggle">
+                    <i data-lucide="moon" class="dark-icon"></i>
+                    <i data-lucide="sun" class="light-icon hidden"></i>
+                    <span class="theme-text">Dark Mode</span>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <div class="user-info">
+                        <span class="user-name">User Account</span>
+                        <span class="user-plan">Pro Tier</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main" id="chatMain">
+            <!-- Top Controls -->
+            <header class="top-nav">
+                <div class="mode-pills">
+                    <button id="textModeBtn" class="mode-pill active" title="Text Generator"><i data-lucide="message-square"></i> Chat</button>
+                    <button id="imageModeBtn" class="mode-pill" title="Image Generator"><i data-lucide="image"></i> Image</button>
+                </div>
+                <div class="header-actions">
+                    <button id="clearChatBtn" class="icon-btn danger-hover" title="Clear Conversation">
+                        <i data-lucide="trash-2"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Chat Canvas -->
+            <div class="chat-canvas">
+                <div class="chat-history-wrapper">
+                    <!-- Placeholder Welcome -->
+                    <div id="welcomeScreen" class="welcome-screen">
+                        <div class="logo-box large">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                        <h1>What can I help you with?</h1>
+                        <p>Ask a question or generate an image.</p>
+                        <div class="suggestion-grid">
+                            <button class="suggestion-card" onclick="document.getElementById('userInput').value = 'Explain quantum computing simply'; document.getElementById('userInput').focus();">
+                                <i data-lucide="book-open"></i>
+                                <span>Explain quantum computing</span>
+                            </button>
+                            <button class="suggestion-card" onclick="document.getElementById('userInput').value = 'A photorealistic picture of a futuristic city'; toggleMode('image'); document.getElementById('userInput').focus();">
+                                <i data-lucide="image"></i>
+                                <span>Generate an image of a city</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-history" id="chatHistory">
+                        <!-- Messages render here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Engine -->
+            <div class="input-engine">
+                <div class="input-container">
+                    <div id="modeIndicator" class="mode-badge hidden">
+                        <i data-lucide="paintbrush"></i> Image Mode
+                    </div>
+                    <textarea id="userInput" placeholder="Message Lumina AI..." rows="1" autofocus></textarea>
+                    
+                    <div class="input-actions">
+                        <button id="sendBtn" class="send-btn" disabled>
+                            <i data-lucide="send"></i>
+                        </button>
+                    </div>
+                </div>
+                <p class="disclaimer">Lumina AI can make mistakes. Verify important information.</p>
+            </div>
+        </main>
+        
+        <!-- Overlay for mobile sidebar -->
+        <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      lucide.createIcons();
+    </script>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>
